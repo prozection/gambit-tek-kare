@@ -1,0 +1,90 @@
+GAMBIT 15.6  |  Başlangıç
+
+Önce Gambit-156-Ikinci-Gorus.md dosyasını oku. Donanım test edilmedi.
+Tüm parçaları birlikte sipariş etmeyi önermiyorum. Bu prototipte güç kaynakları dışarıda.
+
+1  Bilgisayarda deneme
+
+ZIP dosyasını çıkar. Gambit-156-3B.html ve Gambit-156-Oyun.html ayrı ayrı açılabilir.
+İki sayfa da oyun ve model için gereken dosyaları içinde taşır.
+
+3B görünüşte Ayrılmış ile katmanları aç. Kasa içi görünüşünde kabloları incele.
+Taş kesiti bölümünde 12 farklı taşın dirençlerini gör. Devre şemasında bir kare seç.
+Ölçü ve bütçe bölümünde fiyatları değiştirebilirsin. Model ekranı örnek bir görünüş.
+Gerçek arayüz Oyun dosyasındadır. GLB, 3B araçlar için kapalı modeldir.
+
+Oyunda e2 ve e4 karelerine sırayla dokun. Bot veya 2 Kişi seç. Yeni oyun ile süre ve seviyeyi ayarla.
+Sağ altta notasyon, PGN ve İncele bulunur. İncele, yerel Gambit motorunun kısa aramasını kullanır.
+Bu sürümde Stockfish yok. İnceleme sırasında kritik hamle seçebilir ve tekrar deneyebilirsin.
+Kayıt, yükleme, sıfırlama ve sensör testi Menü içindedir. Kayıtlar ilgili tarayıcı ve adrese aittir.
+Doğrudan açılan dosya ile yerel sunucu arasında kayıt paylaşılmaz. Önemli oyunlar için PGN indir.
+
+GAMBIT simgesine dokunarak tam ekrana geç. 1920 × 1080 görüntü kullan.
+A4 şablonu gerçek boyutta yazdır. Cetvelle ölçülen iki boyu GAMBIT ayarına gir.
+Boyut değişirse tekrar ölç. 24 mm fiziksel kare ancak uygun ekran ve tam ekran ayarıyla elde edilir.
+
+2  Parçaların görevleri
+
+A1T bir monitördür. HTML'yi monitöre veya ESP32'ye yükleme.
+Raspberry Pi OS masaüstü ve Chromium oyunu çalıştırır. ESP32-C3 yalnızca taşları okur.
+Görüntü için Pi'nin mikro HDMI çıkışından monitörün mini HDMI girişine uygun kablo gerekir.
+Dokunma için ayrıca Pi USB-A ile monitörün tam işlevli USB-C portu arasında veri bağlantısı gerekir.
+Haricî A ekranın ayrı güç portuna, B Pi'nin güç portuna gider. İki girişi elektriksel olarak birleştirme.
+Soketlerin gerçek akım kapasitesini, geri besleme ve gerilim düşümünü elektronikçiyle doğrula.
+Normal kapatmada Pi işletim sistemini kapatmadan elektriği kesme.
+
+3  Okuyucu ve sensörler
+
+C3 klasöründeki PlatformIO projesi tam tahta okuyucusudur. Tek kare koduyla karıştırma.
+Kaynak kodunu uygun kart için derle. Yükleme, mevcut yazılımı değiştirir. Önce yedekle.
+
+Dört adet CD74HC4067, 3,3 V mantık, ortak GND, her modülde VCC ile GND arasına 100 nF.
+EN uçları GND'ye gider. Her SIG için ayrı 10 kΩ %1 çekme direnci 3,3 V'a gider.
+U1, U2, U3, U4 SIG hatları sırasıyla C3 GPIO0, 1, 3, 4'e bağlanır.
+Dördünde S0, S1, S2, S3 sırasıyla GPIO5, 6, 7, 10. C3 girişlerine 5 V verme.
+Her karenin merkezinde bir sinyal ve 6,5 mm sağında ortak GND var.
+Şeritler sütun çiftlerini taşır. J1 a/b, J2 c/d, J3 e/f, J4 g/h.
+1–8 ilk sütun, 9–16 ikinci sütun, sıra yukarıdan aşağıya. 17 ortak GND.
+U1–U4 satır çiftlerini okur. Şeritleri çoklayıcılara birebir takma. CSV'deki dağılım gereklidir.
+Taşın merkez pulu ile dış halkası arasında %1 direnç kullanılır.
+P N B R Q K  beyaz için 1 / 1,8 / 2,7 / 3,9 / 5,1 / 6,8 kΩ
+p n b r q k  siyah için 8,2 / 10 / 12 / 15 / 18 / 22 kΩ
+Kameraya gerek yok. Okuma, işaretli ve elektriksel temas kuran özel taban ister.
+
+Önce C3 USB konsolunda 115200 baud ve satır sonu LF ile SHOW ve STREAM komutlarını dene.
+STREAM ham mV değerlerini gösterir. STOP durdurur. CAL a8 P sadece a8 üzerinde beyaz piyon varken
+o bankanın piyon merkezini ayarlar. Boş durumu CAL a8 . ile ayarla. İşlemleri ancak sensör kararlıyken yap.
+Tekrarlı ERR RANGE durumunda ilerleme. Elektrik bağlantısını ve temasları denetle.
+U1–U4 için örnek referanslar a8, a6, a4 ve a2. Tam yüzeye geçmeden her kodu sınamak gerekir.
+
+4  Raspberry Pi ile fiziksel oyun
+
+Pi'nin USB portu C3'ü besler. Seri veri için C3 GPIO21 TX, 1 kΩ üzerinden Pi GPIO15 RX'e
+(fiziksel pin 10) gider. Ortak toprak Pi pin 6. Bu tek yönlü bir bağlantıdır.
+Kartların kapalıyken kablolanması ve bağlantıların uzman tarafından kontrol edilmesi gerekir.
+Pi'de seri konsolu kapat, donanım UART'ını etkinleştir, yeniden başlat ve /dev/serial0 erişimini doğrula.
+Resmî başvuru https://www.raspberrypi.com/documentation/computers/configuration.html
+Node.js 18 veya üstünü kullan. Kök dizindeki oyun HTML'si ile pi.cjs aynı klasörde olmalı.
+  node pi.cjs
+Pi üzerindeki Chromium'da http://127.0.0.1:8765/ adresini aç. Sunucu sadece bu makineyi dinler.
+Sensör testi için Menü içindeki Sensör testi düğmesini kullan. Fiziksel modda a8 sol üstte kalır.
+Taşları gösterilen konuma getir. Sistem kararlı dizilimi gördükten sonra yasal hamleleri kaydeder.
+Botun işaretlediği taşı elinle götür. Doğru dizilim okununca bot hamlesi kayda geçer.
+Hareket ettirici robot yok. Dokunmatik oyun için yalıtılmış temas ve yuva katmanını kaldır.
+Bozuk paketler elenir. Bağlantı kesilirse mevcut konumla yeniden eşleşmeyi bekle.
+
+5  Geliştirici notu
+
+Kaynak klasöründe uygulama ve model kaynakları bulunur. Oyun motoru C++ ve WebAssembly,
+görüntüleme JavaScript ve Canvas, model Three.js kullanır. Okuyucu kodu C3/src altındadır.
+Derlemeler için Kaynak klasöründe npm install sonrasında
+  node stage.cjs
+  node buildGame.cjs
+Kaynakları düzenlersen yedek görünüşler için Windows üzerinde Edge ile
+  node stage.cjs --bake
+  node bake.cjs
+  node stage.cjs
+Oyun motoru Zig 0.13 ile Kaynak klasöründen derlenebilir.
+  zig cc -target wasm32-wasi -O3 -std=c++17 -fno-exceptions -fno-rtti -mexec-model=reactor "-Wl,-z,stack-size=1048576" game.cpp -o game.wasm
+  node buildGame.cjs
+

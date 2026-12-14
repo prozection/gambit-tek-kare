@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f6f2"><title>Gambit 15.6 · Taşınabilir tahta</title><style>/*STYLE*/</style></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 42" width="39" height="39" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#103f36"/><path d="M10 10h5v5h4v-5h4v5h4v-5h5v9l-4 3H14l-4-3zM15 22v6h12v-6m-13 6-3 3v2h20v-2l-3-3" stroke="#fff9e8" stroke-linejoin="round" stroke-width="1.8"/><path stroke="#f8a354" stroke-width="2.6" d="M16 25h10"/></svg><strong>Gambit <span>15.6</span></strong></div>
+ <nav id="mode"><button class="on" data-mode="0" aria-pressed="true">%layers%Montaj</button><button data-mode="1">%component%Taş kesiti</button><button data-mode="2">%waypoints%Devre şeması</button><button id="fees">%circuit-board%<span>Ölçü ve bütçe</span></button></nav>
+ <div class="right"><button id="save" aria-label="Görseli PNG olarak indir" title="Görseli PNG olarak indir">%download%<span>PNG</span></button><button id="full" title="Tam ekran" aria-label="Tam ekran">%maximize%</button><button id="help" title="Kullanım ve teknik notlar" aria-label="Kullanım ve teknik notlar">%circle-help%</button></div>
+</header>
+<main id="viewer">
+ <section id="stage" aria-label="3B model alanı">
+  <div id="view"><canvas id="canvas" tabindex="0" aria-label="Döndürmek için sürükle, yakınlaştırmak için tekerleği kullan"></canvas><svg id="leaders" aria-hidden="true"></svg><div id="labels"></div></div>
+  <div id="loading"><span></span> Model hazırlanıyor</div>
+  <div id="presets" class="pillset"><button class="on" data-cam="3B">%box%3B</button><button data-cam="Üst">Üst</button><button data-cam="Ön">Ön</button><button data-cam="Sağ">Sağ</button><button data-cam="Alt">Alt</button></div>
+  <div id="quick" class="pillset"><button id="sealed">Kapalı</button><button id="inside">%layers% Kasa içi</button><button id="loose">Ayrılmış</button></div><div id="overlays" class="pillset"><button id="labelSwitch" class="on" aria-label="Parça etiketleri" title="Parça etiketleri">%tag%<span>Etiketler</span></button><button id="wireSwitch" title="Güç ve kablolar" aria-label="Güç ve kablolar">%cable%<span>Kablolar</span></button></div>
+  <div class="tools pillset"><button id="plus" aria-label="Yaklaş" title="Yaklaş">%plus%</button><button id="minus" aria-label="Uzaklaş" title="Uzaklaş">%minus%</button><hr><button id="fit" title="Görünümü sıfırla (R)" aria-label="Görünümü sıfırla">%scan%</button><button id="spin" title="Otomatik döndür" aria-label="Otomatik döndür">%rotate-3d%</button></div>
+  <svg id="gizmo" viewBox="0 0 92 92" aria-hidden="true"></svg>
+  <div id="single" hidden><button id="all">%layers%Tüm parçalar</button></div>
+  <div id="control">
+   <div id="adjust">
+    <button id="run" title="Birleştirme ve ayırma animasyonu" aria-label="Birleştirme ve ayırma animasyonu">%play%</button>
+    <div class="track"><div><button id="closed" title="Tüm parçaları birleştir">%fold-vertical%Birleştir</button><output id="out">85%</output><button id="open" title="Tüm parçaları ayır">Ayır%unfold-vertical%</button></div><input id="spread" aria-label="Parçalar arası açıklık" type="range" min="0" max="100" step="1" value="85"></div>
+   </div>
+   <div id="under">%mouse% Sürükle ve döndür <i></i> Tekerlekle yakınlaş <i></i> Sağ tuşla kaydır</div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+ </section>
+ <aside id="parts">
+  <div class="cap"><h1 id="asideTitle">Parçalar</h1><span id="amount"></span><button id="resetParts" title="Gizlenen parçaları göster">%rotate-ccw%Sıfırla</button></div>
+  <div id="pieceType" hidden></div>
+  <div id="list"></div>
+  <div id="info"></div>
+ </aside>
+</main>
+<main id="circuit" hidden>
+ <section class="schematic">
+  <div class="schemaTitle"><div><div class="kicker">64 KARE &nbsp; / &nbsp; 4 ÇOKLAYICI</div><h1>Taştan ekrana</h1></div><button id="routeDemo">%play%Sinyali izle</button></div>
+  <div id="diagram"></div>
+  <div class="tip">%mouse-pointer-click% Bir kare seç. Turuncu hat o karenin okuma yolunu gösterir.</div>
+  <div id="pathNumbers"></div>
+  <details id="pinDetails"><summary>Tüm bağlantılar ve direnç değerleri</summary><div id="wireTable"></div></details>
+ </section>
+ <aside class="schematicSide" id="schemaSide"></aside>
+</main>
+<dialog id="costModal"></dialog><dialog id="manual"><div class="cap"><h1>3B görünümü kullan</h1><button id="close" aria-label="Kapat">%x%</button></div>
+<p>Bu sayfa çevrimdışı çalışır. Montaj ve taş kesiti iki ayrı 3B modeldir. İkisini de parmağınla döndürebilirsin.</p>
+<dl><dt>Sürükle</dt><dd>Modeli döndür</dd><dt>İki parmak / tekerlek</dt><dd>Yakınlaş veya uzaklaş</dd><dt>Sağ tuş / iki parmak</dt><dd>Görünümü kaydır</dd><dt>Parçaya dokun</dt><dd>Bilgisini ve bağlantılarını aç</dd><dt>Çift dokun veya çift tıkla</dt><dd>Tek parçaya odaklan</dd><dt>Boşluk / R</dt><dd>Oynat veya durdur / görünümü sıfırla</dd></dl>
+<h2>Model hakkında</h2><p>Bu model 15,6 inç Arzopa A1T ekran ve Raspberry Pi 4 için bir tasarım önerisidir. Elektronikler ve kablo güzergâhı sadeleştirildi. Haricî güç kaynakları montajın dışında kalır. Açılım sırasında kablolar uzar. Gerçek boyları kapalı konumda belirlenir.</p><p>24 mm kareler için 192 × 192 mm tahta ve 18 mm tabanlı taşlar hedeflendi. Tam ekran ölçüsünü kontrol et. Önce dört kare üzerinde temasları ve ekranın dokunmasını dene.</p>
+<details><summary>Kütüphaneler ve lisanslar</summary><pre id="lic"></pre></details></dialog>
+<script>/*JS*/</script></body></html>

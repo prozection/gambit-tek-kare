@@ -1,0 +1,16 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gambit · Ölçü kontrolü</title>
+<style>@page{size:A4 portrait;margin:17mm}body{max-width:170mm;padding:0 12px;margin:12mm auto;font:11pt/1.53 Arial,sans-serif;color:#163d34}h1{font-size:20pt}button{background:#154338;color:white;border:0;padding:12px;border-radius:8px;font-weight:bold}.fig{overflow-x:auto}svg{display:block;width:166mm;height:77mm;margin:8mm 0}article{border-top:1px solid #aebfb7;margin-top:8mm}@media print{body{padding:0;margin:0}button{display:none}.fig{overflow:visible}}</style>
+<button onclick="window.print()">A4 · Yazdır</button><h1>Tek kare / 1∶1 kontrol şablonu</h1>
+<p>Yazıcıda A4, dikey ve %100 ölçek seç. Sayfaya sığdırmayı ve üstbilgileri kapat. Önce aşağıdaki çizgiyi ölç. 50 mm çıkmazsa parçaları kesme. Ekrandaki boyut cihaza göre değişir.</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 77" font-family="Arial" font-size="3.55" fill="#153d32">
+<path d="M1 6h50 M1 3v6 M51 3v6" stroke="#173d34" stroke-width=".2"/><text x="57" y="7.5">50 mm kontrol</text>
+<g text-anchor="middle" font-weight="bold"><text x="17" y="21">Kare · üst</text><text x="58" y="21">Yuva</text><text x="99" y="21">Taş · alt</text><text x="141" y="21">Disk</text></g>
+<g fill="none" stroke="#133d31" stroke-width=".15"><rect x="5" y="27" width="24" height="24"/><rect x="46" y="27" width="24" height="24"/><circle cx="58" cy="39" r="9.5"/><circle cx="99" cy="39" r="9"/><circle cx="141" cy="39" r="9"/></g>
+<g fill="#ad531f"><circle cx="17" cy="39" r="1.44"/><rect x="22.7" y="37.785" width="1.6" height="2.43"/><circle cx="99" cy="39" r="1.9"/><circle cx="99" cy="39" r="6.5" stroke="#ad531f" fill="none" stroke-width="2.8"/></g>
+<g font-size="3.3" text-anchor="middle"><text x="17" y="60">24 × 24 mm</text><text x="17" y="66">6,5 mm ara</text><text x="58" y="60">Ø 19 mm delik</text><text x="99" y="60">Pul Ø 3,8 mm</text><text x="99" y="66">Ø 10,2 / 15,8 mm</text><text x="141" y="60">Ø 18 mm</text></g></svg></div>
+<article><h2>Temasları hazırla</h2><ol>
+<li>Kareyi yalıtkan altlığa yapıştır. Sol üstten itibaren (12, 12) mm noktasına Ø 2,88 mm merkez temasını koy. (18,5, 12) mm noktasına 1,6 × 2,43 mm yan temasını yerleştir. İki yüzey de aynı yükseklikte olmalı.</li>
+<li>İletken bağlantıları ayrı deliklerden alt tarafa geçir. Üstte iki temas dışında çıplak bakır bırakma. Kablo uçları merkezden D15’e ve yandan D2’ye gider. Deney kartında 15. sütun C0, 2. sütun GND hattıdır.</li>
+<li>Taşın altında merkez pulu ve halkayı oluştur. Çıplak teller birbirine değmesin. 1 kΩ direnci üst tarafta veya oyukta tut. Bacaklarını ayrı deliklerden pul ve halkaya bağla. Yapışkana güvenmeden sürekliliği ölç.</li>
+<li>Güç yokken multimetreyle pul–halka arasında yaklaşık 1 kΩ, bağlantıları çıkarılmış boş karede açık devre gör. Taş kendi ağırlığıyla oturmalı. İlk denemede ekran kullanma.</li>
+</ol></article></html>

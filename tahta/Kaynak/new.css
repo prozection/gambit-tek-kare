@@ -1,0 +1,8 @@
+#quick{top:21px;left:50%;transform:translateX(-50%)}#quick button{padding:0 10px}#quick #inside.on{background:#ffbb70;color:#16332d}#list .part+.part{margin-top:0}#list .selectPart{min-height:44px;padding-block:4px}#list .thumb{height:33px}#list .thumb img{max-height:33px}#list .part:after{bottom:-2px}#parts{gap:10px;padding-block:18px}#fees{color:#8e421c}nav button{padding:10px 13px}#info p{font-size:13px}#info{padding:14px}#info .values{margin-top:8px}
+@media(min-height:945px) and (min-width:901px){#list .selectPart{padding-block:8px}}
+@media(max-height:820px) and (min-width:901px){#list .selectPart{min-height:40px;padding-block:2px}#parts{padding-block:12px}#list .part .thumb{height:30px}#list .thumb img{max-height:30px}#info{padding:12px}#info p{font-size:12px}#info .kicker{font-size:9px}}
+@media(max-width:1250px){#overlays span{display:none}#presets button{padding-inline:11px}}
+@media(max-width:1140px) and (min-width:901px),(max-width:839px){#quick{top:73px}nav button{padding:9px}}
+@media(max-width:900px){#fees span{display:block}nav button{font-size:13px;padding:8px}#quick{top:68px}}
+@media(max-width:610px){#presets button{padding-inline:8px}#quick{top:57px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:12px;padding:5px}#list .thumb{height:26px}#list .thumb img{max-height:26px}#list .part{min-width:0}#parts{padding-top:12px}#toast{top:27%}}
+@media(max-width:375px){#presets button{padding-inline:6px}}

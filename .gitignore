@@ -1,0 +1,7 @@
+node_modules/
+**/.pio/
+**/__pycache__/
+*.log
+.DS_Store
+*.elf
+*.exe

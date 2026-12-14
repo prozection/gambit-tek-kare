@@ -1,0 +1,47 @@
+#circuit{height:auto;min-height:calc(100dvh - 74px)}
+.schematic{max-width:1280px;width:100%;margin-inline:auto;padding:clamp(17px,2.4vw,36px);min-width:0}
+.schemaTitle,.tip,#pathNumbers{display:flex;align-items:center}
+.schemaTitle{justify-content:space-between;margin-bottom:20px;gap:12px}
+.schemaTitle h1{font-size:clamp(23px,2vw,32px);letter-spacing:-.86px}
+#diagram{border:1px solid var(--line);border-radius:18px;background:white;overflow:auto;scrollbar-width:thin}
+#diagram svg{width:100%;height:auto;min-width:710px;display:block}
+#diagram [data-cell]{cursor:pointer;touch-action:manipulation}
+#diagram [data-cell] rect{transition:fill .1s}
+#diagram [data-cell]:hover rect,#diagram [data-cell]:focus-visible rect{fill:#ffb36b}
+.tracing .pulse{opacity:1;animation:routes 1s linear infinite}
+@keyframes routes{to{stroke-dashoffset:-57}}
+.schematic .tip{color:#58736a;font-weight:600;gap:8px;font-size:13px;margin:15px 1px 21px}
+.tip svg{color:#bb5523}
+#pathNumbers{border-radius:15px;background:#113f36;color:white;padding:22px 0}
+#pathNumbers>div{flex:1;display:grid;grid-template-rows:auto auto auto;gap:4px;padding:0 clamp(14px,2vw,30px)}
+#pathNumbers>div+div{border-left:1px solid #ffffff36}
+#pathNumbers span{font-size:12px;color:#cadfd6;font-weight:680}
+#pathNumbers b{font-size:clamp(19px,1.8vw,26px);font-weight:770;letter-spacing:-.55px}
+#pathNumbers small{font-size:12px;color:#bad7cb;font-weight:580}
+.tracing #pathNumbers b{animation:lit 4.8s linear infinite}
+.tracing #pathNumbers>div:nth-child(2) b{animation-delay:1.2s}
+.tracing #pathNumbers>div:nth-child(3) b{animation-delay:2.4s}
+.tracing #pathNumbers>div:nth-child(4) b{animation-delay:3.6s}
+@keyframes lit{0%,24%{color:#ffb56a}25%,100%{color:white}}
+#pinDetails{margin:21px 0;padding:16px 21px;border-radius:13px;background:#fff;border:1px solid var(--line)}
+#pinDetails summary{font-size:14px}
+#pinDetails table{border-collapse:collapse;font-size:13px;text-align:left;width:100%;line-height:1.5;margin:15px 0 25px}
+#pinDetails th{background:#edf4ec}
+#pinDetails td,#pinDetails th{padding:9px 13px;border-bottom:1px solid var(--line)}
+#pinDetails td:first-child{font-weight:720;min-width:136px}
+#schemaSide{padding:clamp(16px,2.1vw,36px)}
+#schemaSide .cap{justify-content:space-between}
+#schemaSide .cap span{font-size:13px;font-weight:800;letter-spacing:.5px;background:#fff0dd;color:#9e4512;border-radius:7px;padding:6px 12px}
+#schemaSide p{font-size:13.6px;margin:10px 0}
+#schemaSide label{display:block;font-weight:730;font-size:13px;margin:21px 0 7px}
+.reading{background:#ecf4ee;padding:18px;border-radius:12px;margin:16px 0 24px}
+.reading .kicker{margin-bottom:1px}
+.reading strong{font-size:33px;font-weight:800;letter-spacing:-1px;color:var(--ink)}
+.reading small{font-size:21px}
+#schemaSide .reading p{margin:0;color:#315d4d}
+#schemaSide>svg{width:100%;max-width:338px;height:auto;display:block;margin:12px auto}
+#schemaSide .note{font-size:12.4px;color:#647771;line-height:1.55}
+#toToken{width:100%;margin-top:22px}
+@media(max-width:900px){#circuit{display:block}#schemaSide{padding:22px}#pinDetails{margin-bottom:0}#schemaSide>svg{margin:16px 0}}
+@media(max-width:610px){#routeDemo{padding:10px;font-size:12px;gap:5px}.schemaTitle .kicker{font-size:9px;letter-spacing:.8px}.schemaTitle h1{font-size:22px}.schematic{padding:14px}.schematic .tip{font-size:12.5px}#pathNumbers{display:grid;grid-template-columns:1fr 1fr;gap:16px 0;padding:15px 3px}#pathNumbers>div:nth-child(3){border-left:0}#pinDetails{padding:12px}#pinDetails summary{font-size:13px}#wireTable{overflow:auto}#pinDetails table{min-width:316px;font-size:12px}#pinDetails td,#pinDetails th{padding:6px}#pinDetails td:first-child{min-width:90px}#schemaSide{padding:16px}}
+@media(prefers-reduced-motion:reduce){.tracing .pulse{animation:none}}
