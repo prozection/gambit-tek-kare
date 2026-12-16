@@ -51,11 +51,19 @@ API(info) int info(int i){
  int data[]={physical,menu==REVIEW,menu==TEST,online,waiting,synced,int(goodFrames),job,state.n,completed,paused,int(badFrames),off,menu,over!=nullptr,alternative,focusPly};
  return data[i];
 }
-API(tap) void tap(int x,int y){touch(x,y);}
+// Keep the millisecond clock monotonic even across uint32_t rollover.
+static void advanceClock(uint32_t now){
+ if(int32_t(now-t)>=0)t=now;
+}
+API(tap) void tap(int x,int y,uint32_t now){
+ advanceClock(now);
+ timerTick(); // Charge the mover before the tap can change turns or pause.
+ touch(x,y);
+}
 API(ack) void ack(){off=0;}
 API(pgnptr) char* pgnptr(){return out;}
 API(tick) void tick(unsigned now,int receivedFrame){
- t=now;
+ advanceClock(now);
  if(receivedFrame)Serial1.i=0;
  loop();
 }

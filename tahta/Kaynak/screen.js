@@ -62,11 +62,14 @@ function downloadPGN(){
  api.ack()
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/x-chess-pgn'}));a.download='Gambit-156.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-function tick(t){
+// A frame timestamp can predate a pointer event already processed this frame.
+// Always sample the same monotonic clock when the callback actually runs.
+function gameTime(){return Math.floor(performance.now()-start)+10}
+function tick(now){
  const want=api.info(0)||api.info(2),has=!!(want&&pending&&performance.now()-pending.at<140)
  if(has)new Uint8Array(api.memory.buffer,api.scanptr(),70).set(enc.encode(pending.body+'\n\0'))
  pending=null
- api.tick(Math.floor(t-start+10),has?1:0)
+ api.tick(now,has?1:0)
  if(api.info(12))downloadPGN()
  $('gear').hidden=!!api.info(13)
  for(let j=0;j<2;j++){
@@ -75,8 +78,12 @@ function tick(t){
   if(slots[j]!==sig){slots[j]=sig;set('save'+j,btoa(String.fromCharCode(...a)))}
  }
 }
-let last=0
-function frame(t){if(t-last>14){last=t;tick(Math.max(t,start))}requestAnimationFrame(frame)}
+let lastFrame=0
+function frame(){
+ const now=gameTime()
+ if(now-lastFrame>14){lastFrame=now;tick(now)}
+ requestAnimationFrame(frame)
+}
 cv.onpointerdown=e=>{if(e.isPrimary&&e.button===0){active=true;cv.setPointerCapture(e.pointerId)}}
 cv.onpointercancel=()=>active=false
 cv.onpointerup=e=>{
@@ -88,7 +95,9 @@ cv.onpointerup=e=>{
   if(x<ox||x>=ox+ww||y<oy||y>=oy+hh)return
   x=22+(x-ox)*416/ww;y=12+(y-oy)*448/hh
  }
- api.tap(Math.floor(x),Math.floor(y));tick(performance.now())
+ const now=gameTime()
+ api.tap(Math.floor(x),Math.floor(y),now)
+ tick(now)
 }
 const local=location.origin==='http://127.0.0.1:8765'
 $('gear').onclick=()=>{
